@@ -21,7 +21,7 @@ export default function AboutSection() {
 
           <div className="flex justify-end">
             <img
-              src="/images/about-side.avif"
+              src="/images/Screenshot 2026-02-04 144926.png"
               alt="Maison Daouia"
               className="w-full max-w-[400px] shadow"
             />

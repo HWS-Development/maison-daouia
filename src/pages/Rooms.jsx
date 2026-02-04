@@ -154,7 +154,7 @@ export default function Rooms() {
   return (
     <>
       <CustomHero
-        bgImage="rooms-hero-daouia-YBgb0K0vgLSvKpZe.avif"
+        bgImage="rooms/Screenshot 2026-02-04 145949.png"
         title={t("roomsPage.title")}
         subtitle={t("roomsPage.subtitle")}
       />

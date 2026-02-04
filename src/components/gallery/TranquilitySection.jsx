@@ -36,7 +36,7 @@ export default function TranquilitySection() {
         {/* Large image */}
         <div className="mt-8 md:mt-10">
           <img
-            src="/images/gallery/gallery-pool.avif"
+            src="/images/gallery/Screenshot 2026-02-04 144347.png"
             alt={t("galleryTranquility.imgAlt")}
             className="w-full h-96 rounded-[22px] object-cover shadow"
           />

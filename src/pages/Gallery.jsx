@@ -7,7 +7,7 @@ export default function Gallery() {
   const { t } = useTranslation()
   return (
     <>
-      <CustomHero bgImage='rooms-hero-daouia-YBgb0K0vgLSvKpZe.avif' title={t('galleryPage.hero_title')} subtitle={t('galleryPage.hero_ubtitle')} />
+      <CustomHero bgImage='rooms/Screenshot 2026-02-04 145949.png' title={t('galleryPage.hero_title')} subtitle={t('galleryPage.hero_ubtitle')} />
       <div className="bg-[#f5f1e6]">
         <GallerySection showHeader />
         <TranquilitySection />

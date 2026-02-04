@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next"
 
 const CARDS = [
-  { k: "food", img: "/images/service-food.avif", btn: "button", link: "https://drive.google.com/file/d/1chLcCcJmIT21C3EclQbB-Ntp2t0eIrZV/preview" },
-  { k: "spa",  img: "/images/service-spa.avif",  btn: "button", link: "https://drive.google.com/file/d/1XGZFOzivvaFIAgY7cozTEyQaZaVrmu6s/preview" },
+  { k: "food", img: "/images/Screenshot 2026-02-04 145815.png", btn: "button", link: "https://drive.google.com/file/d/1chLcCcJmIT21C3EclQbB-Ntp2t0eIrZV/preview" },
+  { k: "spa",  img: "/images/Screenshot 2026-02-04 145259.png",  btn: "button", link: "https://drive.google.com/file/d/1XGZFOzivvaFIAgY7cozTEyQaZaVrmu6s/preview" },
   { k: "yoga", img: "/images/service-yoga.avif", btn: "button", link: "/contact" }
 ]
 
