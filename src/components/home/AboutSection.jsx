@@ -4,7 +4,7 @@ export default function AboutSection() {
   const { t } = useTranslation()
 
   return (
-    <section className="py-16">
+    <section className="pt-28 pb-16">
       <div className="mx-auto w-full max-w-6xl px-4">
         {/* two-column */}
         <div className="grid gap-8 md:grid-cols-2 items-start">
@@ -13,9 +13,8 @@ export default function AboutSection() {
               {t("about.title")}
             </h2>
 
-            <div className="mt-4 space-y-4 text-[15px] leading-7 text-text">
+            <div className="mt-6 space-y-4 text-sm leading-7 text-text md:text-[15px]">
               <p>{t("about.p1")}</p>
-              <p>{t("about.p2")}</p>
             </div>
           </div>
 
