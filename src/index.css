@@ -49,3 +49,4 @@ body{ @apply bg-[#f5f1e6] ; } /* light beige */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+@media (min-width: 768px) and (max-width: 1399px) { .best-price-badge { left: auto; right: 8px; bottom: 84px; width: 68px; } }
