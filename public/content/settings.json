@@ -10,7 +10,7 @@
   "cityTax": 25,
   "adultAge": 12,
   "documents": { "menu": "/documents/menu.pdf", "spa": "/documents/spa.pdf" },
-  "analytics": { "ga4Id": "" },
+  "analytics": { "ga4Id": "G-K7PJ2LV4CE" },
   "contactEndpoint": "",
   "reviews": [
     {
