@@ -1,9 +1,12 @@
 {
-    "rewrites": [
-      {
-        "source": "/(.*)",
-        "destination": "/index.html"
-      }
-    ]
-  }
-  
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "maisondaouia.com" }], "destination": "https://www.maisondaouia.com/:path*", "permanent": true },
+    { "source": "/", "destination": "/fr/", "permanent": true },
+    { "source": "/rooms", "destination": "/fr/chambres/", "permanent": true },
+    { "source": "/services", "destination": "/fr/services/", "permanent": true },
+    { "source": "/gallery", "destination": "/fr/galerie/", "permanent": true },
+    { "source": "/contact", "destination": "/fr/contact/", "permanent": true },
+    { "source": "/terms", "destination": "/fr/conditions-generales/", "permanent": true }
+  ]
+}

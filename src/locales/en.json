@@ -1,13 +1,14 @@
 {
   "nav":{"home":"Home","rooms":"Rooms","services":"Services","gallery":"Gallery","contact":"Contact"},
   "hero":{
-    "title":"Experience tranquility at Maison Daouia ",
-    "subtitle":"Discover the charm and Moroccan comfort in a peaceful riad in the heart of Marrakech 4 star guesthouse",
-    "book":"Book Now"
+    "title":"Find your calm at Maison Daouia",
+    "subtitle":"A 4-star guesthouse on the edge of Marrakech, with a pool, gardens and a hammam.",
+    "book":"Check availability"
   },
   "about":{
     "title":"MAISON DAOUIA",
-    "p1":"Discover Marrakech, a city of vibrant colors and enchanting history through its monuments that testify to a glorious past. Immerse yourself in the warm, welcoming atmosphere of its residents, renowned for their kindness and unique sense of hospitality."
+    "p1":"Just 25 minutes from central Marrakech, Maison Daouia welcomes you to a quiet setting of gardens and palm trees. Enjoy the pool, the hammam and Moroccan dishes made with seasonal produce.",
+    "p2":"Our seven rooms and suites suit couples, families and groups of friends. Our team can also arrange transfers and private excursions."
   },
   "services":{
     "title":"Discover everything Maison Daouia has to offer",
@@ -26,44 +27,44 @@
       "deluxe-terre": {
         "title": "DELUXE - TERRE",
         "meta": "SIZE: 15 m² | MAX CAPACITY: 2",
-        "beds": "Non-smoking room | Queen-size bed",
-        "desc": "15 m² room for 1 or 2 guests with a queen-size bed or twin configuration. Traditional furniture, soft lighting and large windows make the Deluxe room a bright, spacious haven of peace, with warm and friendly colors."
+        "beds": "One king-size bed (200 × 200 cm) or two single beds (100 × 200 cm)",
+        "desc": "A bright 15 m² room for 1 or 2 people, with a king-size bed or twin beds. Traditional furniture, soft lighting and warm colours create an intimate mood."
       },
       "suite-voyageur-riviere": {
         "title": "VOYAGEUR SUITE – RIVIÈRE",
-        "meta": "SIZE: 25–30 m² | MAX CAPACITY: 3",
-        "beds": "Non-smoking room | Double bed or two single beds",
-        "desc": "25–30 m² suite for 1–3 guests with a king-size bed or twin beds. Elegance, comfort and calm: discover Moroccan hospitality. Each suite stands out through its décor, layout and story. With generous, well-optimized space, traditional furniture and refined fabrics, it offers a truly relaxing stay."
+        "meta": "SIZE: 25 m² | MAX CAPACITY: 3",
+        "beds": "One king-size bed (200 × 200 cm) or two single beds (100 × 200 cm), plus a single bed for the third guest at no extra charge",
+        "desc": "A 25 m² suite with a king-size bed or twin beds. Traditional furniture and hand-picked fabrics reflect Moroccan elegance. Sleeps up to 3, with a single bed for the third guest at no extra charge."
       },
       "premium-lavande": {
-        "title": "PREMIUM – LAVENDER",
+        "title": "PREMIUM – LAVANDE",
         "meta": "SIZE: 25 m² | MAX CAPACITY: 2",
-        "beds": "Non-smoking room | Queen-size bed",
-        "desc": "25 m² room for 1 or 2 guests with a queen-size bed or twin option. Elegant and spacious, with a tasteful combination of colors and refined textures to create a cozy, comfortable atmosphere."
+        "beds": "One king-size bed (200 × 200 cm) or two single beds (100 × 200 cm)",
+        "desc": "A 25 m² room for 1 or 2 people, with a king-size bed or twin beds. Refined colours and textures make for a cosy setting. Extra bed on request, with a quote."
       },
       "premium-foret": {
-        "title": "PREMIUM – FOREST",
+        "title": "PREMIUM – FORÊT",
         "meta": "SIZE: 25 m² | MAX CAPACITY: 2",
-        "beds": "Non-smoking room | Double bed or two single beds",
-        "desc": "25 m² room for 1 or 2 guests with queen-size or twin beds. Elegant and spacious, featuring a refined palette of colors and textures for a comfortable, hushed ambiance."
+        "beds": "One king-size bed (200 × 200 cm) or two single beds (100 × 200 cm)",
+        "desc": "A carefully decorated 25 m² room for 1 or 2 people, with a king-size bed or twin beds. Extra bed on request, with a quote."
       },
       "suite-voyageur-neige": {
         "title": "VOYAGEUR SUITE – NEIGE",
-        "meta": "SIZE: 30 m² | MAX CAPACITY: 2",
-        "beds": "Non-smoking room | Queen-size bed",
-        "desc": "25–30 m² suite for up to 2 guests with a king-size bed or twin beds. The generous space, traditional furniture and calm atmosphere make it ideal for a relaxing stay."
+        "meta": "SIZE: 30 m² | MAX CAPACITY: 3",
+        "beds": "One king-size bed and a single bed",
+        "desc": "A 30 m² suite for 1 to 3 people, with a king-size bed and a single bed. Calm and elegant, with a generous living space."
       },
       "suite-nomade-champs": {
         "title": "NOMADE SUITE – CHAMPS",
         "meta": "SIZE: 36 m² | MAX CAPACITY: 4",
-        "beds": "Non-smoking room | Double bed or two single beds",
-        "desc": "36 m² Nomade Suite for up to 4 guests with a king or twin beds. A generous, well-designed space with a distinct Moroccan character. The décor extends the spirit of Marrakech and creates a warm, welcoming ambiance."
+        "beds": "One king-size bed and two single beds",
+        "desc": "A 36 m² suite for 1 to 4 people, with a king-size bed and two single beds. Its marquetry adds an original Moroccan touch."
       },
       "suite-nomade-fruits": {
         "title": "NOMADE SUITE – FRUITS",
         "meta": "SIZE: 35 m² | MAX CAPACITY: 4",
-        "beds": "Non-smoking room | Queen-size bed",
-        "desc": "35 m² Nomade Suite for up to 4 guests with a king or twin beds. Spacious and optimized, with colorful, refined décor that adds a distinctive Moroccan touch for a warm, memorable stay."
+        "beds": "One king-size bed and two single beds",
+        "desc": "A warm, spacious 35 m² suite for 1 to 4 people, with a king-size bed, two single beds and marquetry decor."
       }
     }
   },
@@ -150,10 +151,10 @@
     },
     "s5": {
       "title": "Cancellation and modification policy:",
-      "p1": "More than 30 days before arrival: 0% of the amount.",
-      "p2": "From 30 to 15 days before arrival: 50% of the net amount.",
-      "p3": "Less than 15 days before arrival or no-show: 100% of the net amount.",
-      "warn1": "The deposit is non-refundable.",
+      "p1": "With the flexible rate, you can cancel free of charge up to 30 days before arrival.",
+      "p2": "After that, 50% of the stay is charged.",
+      "p3": "The non-refundable rate is paid in full when you book.",
+      "warn1": "The conditions of your chosen rate are shown when booking.",
       "warn2": "In case of early departure, the total amount remains due."
     },
     "s6": {
@@ -201,7 +202,7 @@
     "escape_title": "Escape",
     "escape_text": "Discover tranquility in our Moroccan charm retreat.",
     "contact_title": "Contact",
-    "phone": "+212666915557",
+    "phone": "+212666915556",
     "email": "contact@maisondaouia.com",
     "explore_title": "Explore",
     "book_button": "BOOK NOW",

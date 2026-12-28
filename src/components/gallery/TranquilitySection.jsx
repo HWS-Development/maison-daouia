@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import ResponsiveImage from '../ResponsiveImage'
 
 export default function TranquilitySection() {
   const { t } = useTranslation()
@@ -35,7 +36,7 @@ export default function TranquilitySection() {
 
         {/* Large image */}
         <div className="mt-8 md:mt-10">
-          <img
+          <ResponsiveImage sizes="(min-width: 1152px) 1152px, 100vw"
             src="/images/gallery/Screenshot 2026-02-04 144347.png"
             alt={t("galleryTranquility.imgAlt")}
             className="w-full h-96 rounded-[22px] object-cover shadow"

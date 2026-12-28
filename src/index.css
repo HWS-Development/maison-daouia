@@ -10,3 +10,42 @@ body{ @apply bg-[#f5f1e6] ; } /* light beige */
 .title {
   @apply text-[#2e3d2a] text-5xl font-semibold;
 }
+
+.content-section { width: min(100% - 2rem, 64rem); margin-inline: auto; padding-block: 3rem; }
+.title { font-size: clamp(1.7rem, 4vw, 3rem); overflow-wrap: anywhere; }
+.nav-link { padding: .65rem .5rem; font-size: 17px; }
+.lang-pill { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem; }
+.mobile-menu { max-height: calc(100svh - 13rem); overflow-y: auto; }
+.availability-form input { display: block; width: 100%; min-width: 0; padding: .6rem; margin-top: .25rem; border: 1px solid #bbb; border-radius: 4px; background: white; min-height: 44px; }
+.availability-form label { min-width: 0; font-size: 14px; }
+.counter { min-width: 44px; min-height: 44px; border: 1px solid #879b61; border-radius: 4px; }
+.counter:disabled { opacity: .4; }
+.meal-table th, .meal-table td { padding: 1rem .75rem; border: 1px solid #879b6155; }
+.meal-table thead { background: #efe7d6; }
+.whatsapp-float { position: fixed; bottom: 20px; right: 20px; display: flex; align-items: center; justify-content: center; width: 55px; height: 55px; background: #879b61; color: white; border-radius: 50%; box-shadow: 0 4px 6px #0003; z-index: 70; }
+.best-price-badge { position: fixed; bottom: 20px; left: 20px; width: 100px; z-index: 70; }
+.mobile-actions { display: none; }
+.cookie-dialog { width: min(40rem, calc(100% - 2rem)); max-height: calc(100svh - 2rem); padding: 1.5rem; border-radius: .75rem; background: #f9f6f1; color: #2e3d2a; box-shadow: 0 8px 40px #0004; overflow-y: auto; }
+.cookie-dialog::backdrop { background: #0008; }
+.consent-button { min-height: 48px; padding: .65rem 1rem; border: 1px solid #506332; border-radius: 4px; font-weight: 600; background: #efe7d6; }
+.consent-button:hover { background: #ded2bb; }
+:focus-visible { outline: 3px solid #506332; outline-offset: 4px; }
+.skip-link { position: fixed; top: -100px; left: 1rem; z-index: 100; padding: 1rem; background: white; }
+.skip-link:focus { top: 1rem; }
+@media (max-width: 767px), (max-width: 1024px) and (max-height: 500px) {
+  html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .mobile-menu { max-height: calc(100svh - 15rem - env(safe-area-inset-bottom)); }
+  .mobile-actions { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: #f9f6f1; z-index: 80; box-shadow: 0 -2px 10px #0002; }
+  .mobile-actions a { text-align: center; padding: .65rem .5rem; }
+  .whatsapp-float, .best-price-badge { display: none; }
+  footer { padding-bottom: 1rem; }
+}
+@media (max-width: 767px) {
+  .home-hero > .relative { padding-top: 11rem; padding-bottom: 2rem; }
+  .home-hero { min-height: auto !important; }
+  .availability-form .btn { width: 100%; font-size: 16px; padding-inline: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

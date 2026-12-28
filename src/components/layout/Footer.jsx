@@ -1,7 +1,11 @@
 import { useTranslation } from "react-i18next"
+import { Link } from 'react-router-dom'
+import { pagePath } from '../../lib/routes'
+import settings from '../../../public/content/settings.json'
+import BookingLink from '../booking/BookingLink'
 
 export default function Footer() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <footer className="bg-[#6f8a3c] text-[#eef0e6]">
@@ -55,7 +59,7 @@ export default function Footer() {
             {t("footer.contact_title")}
           </h3>
 
-          <p className="mt-2 text-lg">{t("footer.phone")}</p>
+          <p className="mt-2 text-lg"><a href={`tel:${settings.phone}`}>{settings.phoneDisplay}</a></p>
 
           <p className="mt-2">
             <a href="mailto:contact@maisondaouia.com" className="underline">
@@ -70,12 +74,11 @@ export default function Footer() {
             {t("footer.explore_title")}
           </h3>
 
-          <a
-            href="https://maison-daouia.hotelrunner.com/bv3/search"
+          <BookingLink source="footer"
             className="mt-6 inline-block bg-[#efe7d6] px-9 py-3 font-semibold text-[#506332] shadow hover:brightness-105"
           >
             {t("footer.book_button")}
-          </a>
+          </BookingLink>
         </div>
       </div>
 
@@ -83,17 +86,18 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-6xl px-4 pb-8">
         <div className="flex flex-col gap-4 text-sm md:flex-row md:items-center md:justify-between">
 
-          <a href="/terms" className="underline">
+          <Link to={pagePath('terms', i18n.language)} className="underline">
             {t("footer.terms")}
-          </a>
+          </Link>
+          <button className="underline min-h-11" onClick={() => window.dispatchEvent(new Event('cookie-preferences'))}>{i18n.language === 'fr' ? 'Préférences cookies' : 'Cookie preferences'}</button>
 
           <p className="text-center md:text-left">
             © {new Date().getFullYear()}. {t("footer.rights")}
           </p>
 
           <p className="text-right">
-            {t("footer.made_by")}
-            <a href="https://hospitalitywebservices.com/" target="_blank" rel="noopener noreferrer" className="underline">
+            Developed by{' '}
+            <a href="https://www.hospitalitywebservices.com/" target="_blank" rel="noopener noreferrer" className="underline">
               <strong>HWS</strong>
             </a>
           </p>

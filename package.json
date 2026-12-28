@@ -4,8 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "npm run images && vite",
+    "build": "npm run images && vite build && vite build --config vite.server.config.js && node scripts/prerender.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "test": "node --test tests/booking.test.mjs",
+    "test:browser": "playwright test",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -20,6 +23,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
+    "@playwright/test": "^1.66.1",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^5.0.0",
@@ -29,6 +33,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
     "postcss": "^8.5.6",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.13",
     "vite": "^7.1.2"
   }

@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next"
+import BookingLink from '../booking/BookingLink'
+import ResponsiveImage from '../ResponsiveImage'
 
 export default function AboutSection() {
   const { t } = useTranslation()
@@ -15,13 +17,15 @@ export default function AboutSection() {
 
             <div className="mt-6 space-y-4 text-sm leading-7 text-text md:text-[15px]">
               <p>{t("about.p1")}</p>
+              <p>{t("about.p2")}</p>
             </div>
           </div>
 
           <div className="flex justify-end">
-            <img
+            <ResponsiveImage
               src="/images/Screenshot 2026-02-04 144926.png"
               alt="Maison Daouia"
+              loading="lazy" decoding="async"
               className="w-full max-w-[400px] shadow"
             />
           </div>
@@ -29,12 +33,11 @@ export default function AboutSection() {
 
         {/* centered reserve button below block, like the reference */}
         <div className="mt-6 flex justify-center">
-          <a
-            href="https://maison-daouia.hotelrunner.com/bv3/search"
+          <BookingLink source="about"
             className="btn !px-16"
           >
             {t("hero.book")}
-          </a>
+          </BookingLink>
         </div>
       </div>
     </section>

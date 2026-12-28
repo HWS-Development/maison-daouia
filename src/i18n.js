@@ -1,31 +1,13 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
-
-// JSON resources
-import en from './locales/en.json';
-import fr from './locales/fr.json';
-
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources: { en: { translation: en }, fr: { translation: fr } },
-    fallbackLng: 'en',
-    interpolation: { escapeValue: false },
-    detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
-      caches: ['localStorage']
-    }
-  });
-
-// keep <html lang=""> in sync
-i18n.on('languageChanged', (lng) => {
-  if (typeof document !== 'undefined') document.documentElement.lang = lng;
-
-  
-  // 🔥 THIS IS WHAT MAKES THE BADGE UPDATE LIVE
-  window.dispatchEvent(new Event("languageChanged"));
-});
-
-export default i18n;
+import { createInstance } from 'i18next'
+import { initReactI18next } from 'react-i18next'
+import en from './locales/en.json'
+import fr from './locales/fr.json'
+const resources = { en: { translation: en }, fr: { translation: fr } }
+export const localeInstances = Object.fromEntries(['fr', 'en'].map(lng => {
+  const instance = createInstance()
+  instance.use(initReactI18next).init({ resources, lng, fallbackLng: 'fr', initImmediate: false, interpolation: { escapeValue: false } })
+  return [lng, instance]
+}))
+const i18n = createInstance()
+i18n.use(initReactI18next).init({ resources, lng: typeof location !== 'undefined' && location.pathname.startsWith('/en') ? 'en' : 'fr', fallbackLng: 'fr', initImmediate: false, interpolation: { escapeValue: false } })
+export default i18n

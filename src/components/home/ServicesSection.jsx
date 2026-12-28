@@ -1,13 +1,15 @@
 import { useTranslation } from "react-i18next"
+import { pagePath } from '../../lib/routes'
+import ResponsiveImage from '../ResponsiveImage'
 
 const CARDS = [
-  { k: "food", img: "/images/Screenshot 2026-02-04 145815.png", btn: "button", link: "https://drive.google.com/file/d/1chLcCcJmIT21C3EclQbB-Ntp2t0eIrZV/preview" },
-  { k: "spa",  img: "/images/Screenshot 2026-02-04 145259.png",  btn: "button", link: "https://drive.google.com/file/d/1XGZFOzivvaFIAgY7cozTEyQaZaVrmu6s/preview" },
-  { k: "yoga", img: "/images/service-yoga.avif", btn: "button", link: "/contact" }
+  { k: "food", img: "/images/Screenshot 2026-02-04 145815.png", btn: "button", section: '#restaurant-menu' },
+  { k: "spa",  img: "/images/Screenshot 2026-02-04 145259.png",  btn: "button", section: '#spa-menu' },
+  { k: "yoga", img: "/images/service-yoga.avif", btn: "button" }
 ]
 
 export default function ServicesSection() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <section className="py-16">
@@ -25,9 +27,9 @@ export default function ServicesSection() {
           
           {/* FULL WIDTH FOOD CARD */}
           <article className="relative w-full">
-            <img
+            <ResponsiveImage sizes="(min-width: 1152px) 1152px, 100vw"
               src={CARDS[0].img}
-              alt=""
+              alt={t('services.food.title')} loading="lazy" decoding="async"
               className="h-[350px] w-full object-cover shadow rounded-lg"
             />
 
@@ -44,9 +46,8 @@ export default function ServicesSection() {
 
               <div className="mt-3 flex justify-center">
                 <a
-                  href={CARDS[0].link}
+                   href={pagePath('services', i18n.language) + CARDS[0].section}
                   className="btn"
-                  target="_blank"
                   rel="noopener noreferrer"
                 >
                   {t(`services.food.button`)}
@@ -57,12 +58,12 @@ export default function ServicesSection() {
 
           {/* 2-COLUMN GRID FOR SPA + YOGA (UNCHANGED STYLE) */}
           <div className="grid md:grid-cols-2 gap-x-10 gap-y-20">
-            {CARDS.slice(1).map(({ k, img, btn, link }) => (
+            {CARDS.slice(1).map(({ k, img, btn, section }) => (
               <article key={k} className="relative">
 
-                <img
+                <ResponsiveImage
                   src={img}
-                  alt=""
+                  alt={t(`services.${k}.title`)} loading="lazy" decoding="async"
                   className="h-[300px] w-full object-cover shadow rounded-lg"
                 />
 
@@ -79,9 +80,8 @@ export default function ServicesSection() {
 
                   <div className="mt-3 flex justify-center">
                     <a
-                      href={link}
+                      href={section ? pagePath('services', i18n.language) + section : pagePath('contact', i18n.language)}
                       className="btn"
-                      target={link.startsWith("http") ? "_blank" : undefined}
                     >
                       {t(`services.${k}.${btn}`)}
                     </a>

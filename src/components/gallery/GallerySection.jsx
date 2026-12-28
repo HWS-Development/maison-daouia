@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next"
 import { galleryImages } from "../../data/gallery"
+import ResponsiveImage from '../ResponsiveImage'
+import { imageSource } from '../../lib/media'
 
 export default function GallerySection({ showHeader = true }) {
   const { t } = useTranslation()
@@ -23,14 +25,14 @@ export default function GallerySection({ showHeader = true }) {
           {galleryImages.map((src, i) => (
             <a
               key={i}
-              href={src}
+              href={imageSource(src)}
               target="_blank"
               rel="noreferrer"
               className="block"
             >
-              <img
+              <ResponsiveImage sizes="(min-width: 1024px) 190px, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
                 src={src}
-                alt={`Maison Daouia photo ${i + 1}`}
+                alt={`${t('galleryPage.title')} Maison Daouia — ${i + 1}`}
                 className="w-full aspect-[4/3] object-cover rounded shadow-sm hover:opacity-95 transition"
                 loading="lazy"
               />

@@ -1,11 +1,11 @@
-
+import { imageSource } from '../../lib/media'
 export default function CustomHero({ bgImage, subtitle, title}) {
 
   return (
     <section
       className="relative flex  md:h-screen"
       style={{
-        backgroundImage: `url('/images/${bgImage}')`,
+        backgroundImage: `url('${imageSource(`/images/${bgImage}`)}')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         minHeight: "86vh"

@@ -1,0 +1,35 @@
+{
+  "phone": "+212666915556",
+  "phoneDisplay": "+212 666 915 556",
+  "email": "contact@maisondaouia.com",
+  "directOffer": { "enabled": true, "percent": 20, "endsOn": "2028-01-31" },
+  "meals": {
+    "halfBoard": { "under4": 0, "child": 150, "adult": 200 },
+    "fullBoard": { "under4": 0, "child": 300, "adult": 400 }
+  },
+  "cityTax": 25,
+  "adultAge": 12,
+  "documents": { "menu": "/documents/menu.pdf", "spa": "/documents/spa.pdf" },
+  "analytics": { "ga4Id": "" },
+  "contactEndpoint": "",
+  "reviews": [
+    {
+      "name": "Abdelaziz Boujane", "rating": 5, "publishedAt": 1794004721705, "originalLanguage": "fr",
+      "fr": "Le meilleur endroit à Marrakech, sans aucun doute : le calme, et encore le calme.🥰🥰🥰",
+      "en": "The best place in Marrakech, without a doubt: peace and quiet, and more peace and quiet.🥰🥰🥰",
+      "source": "https://maps.firecrawl.dev/place/0xdaff54ea35a05fd%3A0x3fe900fc602196b#review-ChZDSUhNMG9nS0VJQ0FnSURyM2Zqak9REAE"
+    },
+    {
+      "name": "DzikiDzik", "rating": 5, "publishedAt": 1793958848307, "originalLanguage": "en",
+      "fr": "Parfait ! Je recommande à tout le monde de visiter cet endroit et d'y passer de bonnes vacances.",
+      "en": "Perfecto i'd recommand to everyone visit this place and enjoy holiday",
+      "source": "https://maps.firecrawl.dev/place/0xdaff54ea35a05fd%3A0x3fe900fc602196b#review-Ci9DQUlRQUNvZENodHljRjlvT25wUlZHMTZZMkZLYXpscVNFSXllRVE1VFhabFgyYxAB"
+    },
+    {
+      "name": "Moe Samaha", "rating": 5, "publishedAt": 1793711396490, "originalLanguage": "en",
+      "fr": "La chambre était impeccable et le personnel, dans son intégralité, était charmant. Un grand merci à Khalid et Yosif pour leur service exceptionnel.",
+      "en": "The room was spotless, and every member of the staff was wonderful. A special thank you to Khalid and Yosif for their outstanding service.",
+      "source": "https://maps.firecrawl.dev/place/0xdaff54ea35a05fd%3A0x3fe900fc602196b#review-Ci9DQUlRQUNvZENodHljRjlvT21ZeU5FaHBjRE5mYjNod2NHdGljMHh2WmtwTFRHYxAB"
+    }
+  ]
+}

@@ -17,7 +17,7 @@ export default function Terms() {
   return (
     <div className="">
       {/* Page header title (no hero) */}
-      <section className="mx-auto w-full  px-40 pt-40 pb-6  !bg-[#6f8a3c]">
+      <section className="mx-auto w-full px-4 md:px-40 pt-48 pb-6 !bg-[#6f8a3c]">
         <h1 className="text-4xl md:text-5xl max-w-[32rem] font-semibold text-white">
           {t("terms.title")}
         </h1>

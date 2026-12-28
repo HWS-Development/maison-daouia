@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Modifier les tarifs — Maison Daouia</title>
+<style>body{font:16px/1.6 system-ui;background:#f5f1e6;color:#2e3d2a;max-width:760px;margin:2rem auto;padding:1rem}label{display:block;margin:1rem 0}input{display:block;font:inherit;padding:.5rem;max-width:100%;box-sizing:border-box}input[type=checkbox]{display:inline}fieldset{margin:1rem 0}button{font:inherit;background:#506332;color:white;border:0;padding:1rem;cursor:pointer}pre{overflow:auto;padding:1rem;background:white}a{color:inherit}</style>
+</head>
+<body>
+<h1>Tarifs et offre directe</h1>
+<p>Modifiez les valeurs ci-dessous puis téléchargez le fichier. Pour publier, remplacez <code>public/content/settings.json</code> dans GitHub par ce fichier. Le redéploiement Vercel doit ensuite être terminé. Cette page ne modifie pas le serveur et ne demande aucun mot de passe.</p>
+<form id="editor">
+<fieldset><legend>Offre directe</legend><label><input id="enabled" type="checkbox"> Afficher la remise</label><label>Remise en % <input id="percent" type="number" min="0" max="100" required></label><label>Dernier jour de l’offre <input id="endsOn" type="date" required></label></fieldset>
+<fieldset><legend>Demi-pension, par personne et par nuit (DH)</legend><label>Moins de 4 ans <input id="half-under4" type="number" min="0" required></label><label>Enfants de 4 à 11 ans <input id="half-child" type="number" min="0" required></label><label>Adultes dès 12 ans <input id="half-adult" type="number" min="0" required></label></fieldset>
+<fieldset><legend>Pension complète, par personne et par nuit (DH)</legend><label>Moins de 4 ans <input id="full-under4" type="number" min="0" required></label><label>Enfants de 4 à 11 ans <input id="full-child" type="number" min="0" required></label><label>Adultes dès 12 ans <input id="full-adult" type="number" min="0" required></label></fieldset>
+<label>Taxe de séjour par adulte et par nuit (DH)<input id="cityTax" type="number" min="0" required></label>
+<button type="submit" disabled>Télécharger settings.json</button>
+<p id="status" role="status">Chargement…</p>
+</form>
+<p><a href="https://github.com/HWS-Development/maison-daouia/upload/main/public/content" target="_blank" rel="noopener noreferrer">Ouvrir le dossier GitHub pour importer le fichier</a></p>
+<script src="/editor.js"></script>
+</body></html>

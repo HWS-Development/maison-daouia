@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.prerender/
+test-results/
+playwright-report/
+/public/media/
+/src/data/media.json
+.vercel/
+.wrangler/
