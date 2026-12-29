@@ -140,7 +140,7 @@
     "subtitle": "Conditions Générales de Vente – Maison Daouia",
     "s1": {
       "title": "Identification de l’établissement :",
-      "p1": "Maison Daouia est la marque commerciale de la société ORENIM SARL, immatriculée au Registre du Commerce de Marrakech sous le numéro de patente 120057, IF 5062406, dont le siège social est sis Douar Ouled el Game MrhamaÂl Al Oudaine, Marrakech – Maroc. Maison Daouia est classée établissement de première catégorie sous le N° 174/2010 du 26 novembre 2011.",
+      "p1": "Maison Daouia est exploitée par la société MAISON DAOUIA SARL AU, société à responsabilité limitée d’associé unique au capital de 10 000 DHS, immatriculée au Registre du Commerce de Marrakech sous le numéro 166969, ICE 003744657000077, IF 67002542, taxe professionnelle n° 45316182, dont le siège social est sis Appt 15, Imm 12, Lot Sine, Av. Allal Fassi, Marrakech – Maroc. L’établissement est classé maison d’hôtes de première catégorie par la décision n° 174/2010 du 26 janvier 2011, délivrée sous le nom Villa Ramane. Le renouvellement de ce classement, en catégorie 4 étoiles, est en préparation.",
       "site": "Site internet :",
       "p2tail": "— Plateforme de réservation sécurisée, reliée au Centre Monétique Interbancaire (CMI) conformément à la réglementation marocaine."
     },
@@ -150,8 +150,8 @@
     },
     "s3": {
       "title": "Réservation et Paiement:",
-      "p1": "Toute réservation est considérée comme ferme et définitive dès confirmation et paiement de l’acompte. Le montant de l’acompte et le solde sont indiqués lors de la réservation. Les factures sont établies au nom du client ou de la personne morale ayant pris en charge la réservation. Les moyens de paiement acceptés sont précisés sur le site et/ou par la réception.",
-      "warn1": "Attention : Pour les couples marocains, la présentation d’un acte de mariage est obligatoire pour partager une chambre (conformément à la réglementation en vigueur au Maroc)."
+      "p1": "Toute réservation est considérée comme ferme et définitive dès confirmation et paiement de l’acompte, sous réserve des conditions d’annulation du tarif choisi (article 5). Le montant de l’acompte et le solde sont indiqués lors de la réservation. Les factures sont établies au nom du client ou de la personne morale ayant pris en charge la réservation. Les moyens de paiement acceptés sont précisés sur le site et/ou par la réception.",
+      "p2": "Conformément à l’article 42 de la loi n° 31-08, le droit de rétractation ne s’applique pas aux prestations d’hébergement, de restauration ou de loisirs fournies à une date déterminée. Seules les conditions d’annulation de l’article 5 s’appliquent."
     },
     "s4": {
       "title": "Formalités d’entrée:",
@@ -160,15 +160,14 @@
     },
     "s5": {
       "title": "Conditions d’annulation et de modification:",
-      "p1": "Avec le tarif flexible, l’annulation est gratuite jusqu’à 30 jours avant l’arrivée.",
-      "p2": "Après ce délai, 50 % du séjour est débité.",
-      "p3": "Le tarif non remboursable est payé en totalité à la réservation.",
+      "p1": "Tarif flexible : l’annulation est gratuite jusqu’à 30 jours avant l’arrivée, et l’acompte versé est alors remboursé. Après ce délai, 50 % du montant du séjour est débité. En cas de non-présentation, 100 % du montant du séjour est débité.",
+      "p2": "Tarif non remboursable : le séjour est payé en totalité à la réservation et n’est pas remboursé en cas d’annulation.",
       "warn1": "Les conditions du tarif choisi sont précisées lors de la réservation.",
-      "warn2": "En cas d’interruption de séjour, le montant total reste dû."
+      "warn2": "En cas de départ anticipé, les nuits réservées restent dues selon les conditions du tarif choisi, sauf cas de force majeure ou manquement de l’établissement."
     },
     "s6": {
       "title": "Mise à disposition et départ :",
-      "p1": "Les chambres sont disponibles à partir de 15h le jour d’arrivée. Elles doivent être libérées avant 11h le jour du départ. Tout dépassement pourra entraîner la facturation d’une nuit supplémentaire. La chambre est prévue pour un nombre déterminé de personnes ; l’hébergement de personnes supplémentaires est interdit pour des raisons de sécurité."
+      "p1": "Les chambres sont disponibles à partir de 15h le jour d’arrivée. Elles doivent être libérées avant 11h le jour du départ. Tout départ tardif est soumis à l’accord de la réception et peut entraîner un supplément proportionné à la durée du dépassement, dont le montant est communiqué au client au préalable. La chambre est prévue pour un nombre déterminé de personnes ; l’hébergement de personnes supplémentaires est interdit pour des raisons de sécurité."
     },
     "s7": {
       "title": "Obligations du client:",
@@ -180,7 +179,8 @@
     },
     "s8": {
       "title": "Responsabilité:",
-      "p1": "Maison Daouia ne saurait être tenue responsable des vols ou dégradations d’effets personnels, y compris dans les espaces communs. La responsabilité de l’établissement ne peut être engagée en cas de force majeure ou de désagréments liés à des coupures d’eau, d’électricité, de téléphone ou d’internet."
+      "p1": "Maison Daouia répond des effets apportés par les clients dans l’établissement, dans les conditions prévues par les articles 743 et 744 du Dahir formant Code des obligations et des contrats. Elle ne répond pas des documents, valeurs, titres et objets précieux qui ne lui ont pas été remis, ni des pertes ou dommages causés par le fait ou la négligence grave du client ou des personnes qui l’accompagnent, ou par un cas de force majeure.",
+      "p2": "L’établissement n’est pas responsable des coupures d’eau, d’électricité, de téléphone ou d’internet lorsqu’elles résultent d’un cas de force majeure ou d’une cause extérieure qui ne lui est pas imputable."
     },
     "s9": {
       "title": "Assurance:",
@@ -196,11 +196,14 @@
     },
     "s12": {
       "title": "Protection des données :",
-      "p1": "Les données collectées lors de la réservation sont utilisées uniquement dans le cadre de l’exécution des prestations et conformément à la réglementation marocaine sur la protection des données personnelles."
+      "p1": "Les données collectées lors de la réservation sont traitées par MAISON DAOUIA SARL AU, uniquement dans le cadre de l’exécution des prestations et de ses obligations légales, conformément à la loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel.",
+      "p2": "Le client dispose d’un droit d’accès, de rectification et d’opposition, qu’il peut exercer en écrivant à contact@maisondaouia.com."
     },
     "s13": {
       "title": "Litiges et droit applicable:",
-      "p1": "Les présentes conditions sont régies par le droit marocain. En cas de litige, seul le tribunal de Marrakech sera compétent."
+      "p1": "Les présentes conditions sont régies par le droit marocain.",
+      "p2": "Toute réclamation peut être adressée à Maison Daouia par e-mail à contact@maisondaouia.com, par téléphone au +212 666 915 556 ou par courrier au siège social indiqué à l’article 1. Les parties rechercheront d’abord une solution amiable.",
+      "p3": "Pour les clients professionnels, les tribunaux de Marrakech sont seuls compétents. Pour les consommateurs, le tribunal compétent est celui prévu par la loi n° 31-08 édictant des mesures de protection du consommateur."
     }
     
 
