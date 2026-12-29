@@ -13,7 +13,7 @@ export function faqItems(lang) {
     ['Can we have lunch or dinner at the house?', `Yes. Add half board (${m.halfBoard.adult} MAD) or full board (${m.fullBoard.adult} MAD) to your booking, per adult and per night. Ages 4 to ${adultAge - 1}: ${m.halfBoard.child} MAD and ${m.fullBoard.child} MAD. ${under4Free ? 'Free for under 4s.' : `Under 4: ${m.halfBoard.under4} MAD and ${m.fullBoard.under4} MAD.`}`],
     ['Do children pay for the room?', `No, children under ${adultAge} stay free, within the capacity of the room.`],
     ['Is there a city tax?', `Yes, ${cityTax} MAD per person per night from age ${adultAge}. It is added to your booking total.`],
-    ['Can we cancel?', 'With the flexible rate, you can cancel free of charge up to 30 days before arrival; after that, 50% of the stay is charged. The non-refundable rate is paid in full when you book.'],
+    ['Can we cancel?', 'With the flexible rate, you can cancel free of charge up to 30 days before arrival; after that, 50% of the stay is charged. In case of no-show, 100% of the stay is charged. The non-refundable rate is paid in full when you book.'],
   ] : [
     ['À quelle distance êtes-vous du centre de Marrakech ?', 'À 25 minutes. Nous pouvons organiser votre transfert.'],
     ['Le petit-déjeuner est-il compris ?', 'Oui, il est compris dans nos tarifs.'],
@@ -24,7 +24,7 @@ export function faqItems(lang) {
     ['Peut-on dîner ou déjeuner sur place ?', `Oui. Ajoutez la demi-pension (${m.halfBoard.adult} DH) ou la pension complète (${m.fullBoard.adult} DH) à votre réservation, par adulte et par nuit. De 4 à ${adultAge - 1} ans : ${m.halfBoard.child} DH et ${m.fullBoard.child} DH. ${under4Free ? 'Gratuit avant 4 ans.' : `Avant 4 ans : ${m.halfBoard.under4} DH et ${m.fullBoard.under4} DH.`}`],
     ['Les enfants paient-ils la chambre ?', `Non, l’hébergement est gratuit avant ${adultAge} ans, dans la limite des places de la chambre.`],
     ['Y a-t-il une taxe de séjour ?', `Oui, ${cityTax} DH par personne et par nuit à partir de ${adultAge} ans. Elle est ajoutée au total de votre réservation.`],
-    ['Peut-on annuler ?', 'Avec le tarif flexible, l’annulation est gratuite jusqu’à 30 jours avant l’arrivée, puis 50 % du séjour est débité. Le tarif non remboursable est payé en totalité à la réservation.'],
+    ['Peut-on annuler ?', 'Avec le tarif flexible, l’annulation est gratuite jusqu’à 30 jours avant l’arrivée, puis 50 % du séjour est débité. En cas de non-présentation, 100 % du séjour est débité. Le tarif non remboursable est payé en totalité à la réservation.'],
   ]
 }
 export const privateContent = {
