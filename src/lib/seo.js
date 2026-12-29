@@ -11,7 +11,7 @@ export const hotelSchema = {
   image: [`${origin}/images/pool.avif`, `${origin}/images/food.avif`],
   address: { '@type': 'PostalAddress', streetAddress: 'Ouled Hassoun, Maison Daouia, Oulad hassoune', addressLocality: 'Marrakech', postalCode: '40000', addressCountry: 'MA' },
   geo: { '@type': 'GeoCoordinates', latitude: 31.6600903, longitude: -7.8633164 },
-  starRating: { '@type': 'Rating', ratingValue: 4 }, numberOfRooms: 7,
+  numberOfRooms: 7,
 }
 export function applySeo(page, lang) {
   const data = seoData(page, lang)
