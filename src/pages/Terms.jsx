@@ -63,7 +63,7 @@ export default function Terms() {
           </h2>
           <ul className="mt-2 space-y-1">
             <Li>{t("terms.s3.p1")}</Li>
-            <Warning>{t("terms.s3.warn1")}</Warning>
+            <Li>{t("terms.s3.p2")}</Li>
           </ul>
         </div>
 
@@ -86,7 +86,6 @@ export default function Terms() {
           <ul className="mt-2 space-y-1">
             <Li>{t("terms.s5.p1")}</Li>
             <Li>{t("terms.s5.p2")}</Li>
-            <Li>{t("terms.s5.p3")}</Li>
           </ul>
           <Warning>{t("terms.s5.warn1")}</Warning>
           <Warning>{t("terms.s5.warn2")}</Warning>
@@ -123,6 +122,7 @@ export default function Terms() {
           </h2>
           <ul className="mt-2 space-y-1">
             <Li>{t("terms.s8.p1")}</Li>
+            <Li>{t("terms.s8.p2")}</Li>
           </ul>
         </div>
 
@@ -163,6 +163,7 @@ export default function Terms() {
           </h2>
           <ul className="mt-2 space-y-1">
             <Li>{t("terms.s12.p1")}</Li>
+            <Li>{t("terms.s12.p2")}</Li>
           </ul>
         </div>
 
@@ -173,6 +174,8 @@ export default function Terms() {
           </h2>
           <ul className="mt-2 space-y-1">
             <Li>{t("terms.s13.p1")}</Li>
+            <Li>{t("terms.s13.p2")}</Li>
+            <Li>{t("terms.s13.p3")}</Li>
           </ul>
         </div>
       </section>
