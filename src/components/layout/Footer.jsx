@@ -92,7 +92,7 @@ export default function Footer() {
           <button className="underline min-h-11" onClick={() => window.dispatchEvent(new Event('cookie-preferences'))}>{i18n.language === 'fr' ? 'Préférences cookies' : 'Cookie preferences'}</button>
 
           <p className="text-center md:text-left">
-            © {new Date().getFullYear()}. {t("footer.rights")}
+            © {new Date().getFullYear()} Maison Daouia SARL AU. {t("footer.rights")}
           </p>
 
           <p className="text-right">

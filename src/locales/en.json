@@ -140,7 +140,7 @@
     "subtitle": "General Terms and Conditions – Maison Daouia",
     "s1": {
       "title": "Property identification:",
-      "p1": "Maison Daouia is the trade name of ORENIM SARL, registered with the Commercial Registry of Marrakech, tax license no. 120057, IF 5062406, with its head office at Douar Ouled el Game MrhamaÂl Al Oudaine, Marrakech – Morocco. Maison Daouia is classified as a first-category establishment under No. 174/2010 dated 26 November 2011.",
+      "p1": "Maison Daouia is operated by MAISON DAOUIA SARL AU, a single-member limited liability company with a share capital of MAD 10,000, registered with the Commercial Registry of Marrakech under No. 166969, ICE 003744657000077, tax ID (IF) 67002542, business tax No. 45316182, whose registered office is located at Appt 15, Imm 12, Lot Sine, Av. Allal Fassi, Marrakech – Morocco. The establishment is classified as a first-category guesthouse by decision No. 174/2010 of January 26, 2011, issued under the name Villa Ramane. The renewal of this classification, in the 4-star category, is being prepared.",
       "site": "Website:",
       "p2tail": "— Secure booking platform connected to the Interbank Monetary Center (CMI) in accordance with Moroccan regulations."
     },
@@ -150,8 +150,8 @@
     },
     "s3": {
       "title": "Booking and payment:",
-      "p1": "Any reservation is deemed firm and final upon confirmation and payment of the deposit. The amount of the deposit and the balance is indicated at the time of booking. Invoices are issued in the name of the guest or legal entity responsible for the booking. Accepted means of payment are specified on the site and/or by reception.",
-      "warn1": "Attention: for Moroccan couples, a marriage certificate is mandatory to share a room (as required by Moroccan law)."
+      "p1": "Any booking is considered firm and final upon confirmation and payment of the deposit, subject to the cancellation terms of the chosen rate (section 5). The amount of the deposit and the balance are indicated at the time of booking. Invoices are issued in the name of the client or the legal entity responsible for the reservation. Accepted payment methods are specified on the website and/or at the reception.",
+      "p2": "In accordance with Article 42 of Moroccan Law No. 31-08, the right of withdrawal does not apply to accommodation, catering or leisure services provided on a specific date. Only the cancellation terms in section 5 apply."
     },
     "s4": {
       "title": "Check-in formalities:",
@@ -160,15 +160,14 @@
     },
     "s5": {
       "title": "Cancellation and modification policy:",
-      "p1": "With the flexible rate, you can cancel free of charge up to 30 days before arrival.",
-      "p2": "After that, 50% of the stay is charged.",
-      "p3": "The non-refundable rate is paid in full when you book.",
-      "warn1": "The conditions of your chosen rate are shown when booking.",
-      "warn2": "In case of early departure, the total amount remains due."
+      "p1": "Flexible rate: cancellation is free of charge up to 30 days before arrival, and any deposit paid is then refunded. After that, 50% of the cost of the stay is charged. In case of no-show, 100% of the cost of the stay is charged.",
+      "p2": "Non-refundable rate: the stay is paid in full at the time of booking and is not refunded in case of cancellation.",
+      "warn1": "The conditions of the chosen rate are shown at the time of booking.",
+      "warn2": "In case of early departure, the nights booked remain due according to the conditions of the chosen rate, except in cases of force majeure or a failure by the establishment to meet its obligations."
     },
     "s6": {
       "title": "Availability and check-out:",
-      "p1": "Rooms are available from 3:00 pm on the day of arrival and must be vacated by 11:00 am on the day of departure. Any overrun may result in an extra night being charged. Rooms are intended for a set number of guests; accommodating additional persons is prohibited for safety reasons."
+      "p1": "Rooms are available from 3:00 PM on the day of arrival. They must be vacated before 11:00 AM on the day of departure. Late check-out is subject to approval by reception and may result in an additional charge proportionate to the length of the delay, the amount of which is communicated to the guest in advance. Rooms are intended for a set number of guests; accommodating additional people is strictly prohibited for security reasons."
     },
     "s7": {
       "title": "Guest obligations:",
@@ -180,7 +179,8 @@
     },
     "s8": {
       "title": "Liability:",
-      "p1": "Maison Daouia cannot be held responsible for theft or damage to personal belongings, including in common areas. The establishment’s liability cannot be engaged in cases of force majeure or inconveniences related to interruptions of water, electricity, telephone or internet."
+      "p1": "Maison Daouia is liable for belongings brought into the establishment by guests, under the conditions set out in Articles 743 and 744 of the Moroccan Code of Obligations and Contracts. It is not liable for documents, valuables, securities and precious objects that have not been handed over to it, nor for loss or damage caused by the act or gross negligence of the guest or persons accompanying them, or by force majeure.",
+      "p2": "The establishment is not liable for water, electricity, telephone or internet outages where they result from force majeure or from an external cause not attributable to it."
     },
     "s9": {
       "title": "Insurance:",
@@ -196,11 +196,14 @@
     },
     "s12": {
       "title": "Data protection:",
-      "p1": "Data collected during booking is used solely for the performance of services and in compliance with Moroccan personal data protection regulations."
+      "p1": "Data collected during booking is processed by MAISON DAOUIA SARL AU solely for the performance of services and to meet its legal obligations, in accordance with Moroccan Law No. 09-08 on the protection of individuals with regard to the processing of personal data.",
+      "p2": "Guests have the right to access, rectify and object to the processing of their data, by writing to contact@maisondaouia.com."
     },
     "s13": {
       "title": "Disputes and governing law:",
-      "p1": "These terms are governed by Moroccan law. In the event of a dispute, the courts of Marrakech shall have sole jurisdiction."
+      "p1": "These terms are governed by Moroccan law.",
+      "p2": "Any complaint may be sent to Maison Daouia by email at contact@maisondaouia.com, by telephone on +212 666 915 556, or by post to the registered office indicated in section 1. The parties shall first seek an amicable solution.",
+      "p3": "For business clients, the courts of Marrakech shall have sole jurisdiction. For consumers, the competent court is the one provided for by Moroccan Law No. 31-08 on consumer protection."
     }
 
     
