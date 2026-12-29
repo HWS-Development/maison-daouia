@@ -112,8 +112,7 @@
   },
   "contact": {
     "title": "Contact Us",
-    "subtitle": "Reach out for inquiries about our peaceful riad experience.",
-    "subject": "Request from website form",
+    "subtitle": "A question about your stay, a transfer or a group booking? Write to our team.",
     "form": {
       "name": "Your name",
       "email": "Your e-mail address",
@@ -124,7 +123,17 @@
       "email": "Enter your e-mail address",
       "message": "…."
     },
-    "submit": "Send my request"
+    "submit": "Send my request",
+    "checking": "Checking for spam…",
+    "sending": "Sending…",
+    "sent": "Thank you. Your request has been sent to Maison Daouia.",
+    "invalid": "Please check your name, email address and message.",
+    "blocked": "The anti-spam check failed. Please try again.",
+    "limited": "Too many attempts. Wait one minute before trying again.",
+    "error": "We couldn’t confirm that your message was sent. Your text is still here. Please try again or contact us directly.",
+    "unavailable": "Direct messaging is temporarily unavailable. Please contact us by email or WhatsApp.",
+    "draft": "Open my email app",
+    "retry": "Try again"
   },
   "terms": {
     "title": "General Terms and Conditions",

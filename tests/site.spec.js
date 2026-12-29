@@ -79,15 +79,20 @@ test('refusing cookies still gives access to booking when browser storage is blo
 })
 test('consent: first visit, refusal persistence, selective opt-in, withdrawal and locale change', async ({ page }) => {
   const optionalRequests = []
+  await page.route('https://www.googletagmanager.com/**', route => route.fulfill({ contentType: 'text/javascript', body: '' }))
   page.on('request', request => { if (/google-analytics|googletagmanager|doubleclick/.test(request.url())) optionalRequests.push(request.url()) })
   await page.goto('/fr/')
   await expect(page.getByRole('dialog')).toBeVisible()
+  expect(optionalRequests).toEqual([])
   await page.getByRole('button', { name: 'Personnaliser', exact: true }).click()
   await page.getByLabel('Statistiques', { exact: true }).check()
   await page.getByRole('button', { name: 'Enregistrer mes choix', exact: true }).click()
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('daouia-consent-v1')))).toMatchObject({ analytics: true, advertising: false })
   await page.reload()
   await expect(page.getByRole('dialog')).not.toBeVisible()
+  await expect(page.locator('#daouia-analytics')).toHaveCount(1)
+  expect(optionalRequests.length).toBeGreaterThan(0)
+  optionalRequests.length = 0
   await page.locator('footer button').click()
   await page.getByRole('button', { name: 'Refuser les cookies optionnels', exact: true }).click()
   await page.waitForLoadState('load')
@@ -164,12 +169,7 @@ test('all localized pages hydrate and every lazy image loads', async ({ page }) 
   expect(errors).toEqual([])
 })
 
-test('actual analytics loader is gated and unloading stops tracking (stubbed test property)', async ({ page }) => {
-  await page.route('**/assets/*.js', async route => {
-    const response = await route.fetch()
-    const body = (await response.text()).replace('ga4Id:""', 'ga4Id:"G-TEST123"')
-    await route.fulfill({ response, body })
-  })
+test('actual analytics loader is gated and unloading stops tracking (stubbed network)', async ({ page }) => {
   let loads = 0
   await page.route('https://www.googletagmanager.com/gtag/js?**', async route => {
     loads++

@@ -19,9 +19,9 @@ Le tableau des repas et les réponses de la FAQ utilisent les mêmes valeurs. La
 - Menu et spa : fichiers bilingues locaux `public/documents/menu.pdf` et `public/documents/spa.pdf`. Remplacer ces fichiers par des PDF de même nom pour les actualiser.
 - Avis : `public/content/settings.json`, chaque entrée conservant auteur, date exacte, extrait, langue originale et source. Trois avis Google Maps de novembre 2026 récupérés le 28 décembre 2026 via Firecrawl Maps ; traductions explicitement signalées. Ne pas modifier les propos ni inventer d’avis.
 
-## Statistiques : configuration à fournir
+## Statistiques
 
-Renseigner **l’identifiant GA4 de Maison Daouia** (`G-…`) dans `analytics.ga4Id` de `public/content/settings.json`. Il est volontairement vide : l’identifiant chargé par HotelRunner peut appartenir à son propre dispositif et n’a pas été réutilisé.
+L’identifiant GA4 a été renseigné dans `analytics.ga4Id` de `public/content/settings.json` par la maison (commit `51c437a`). Vérifier la remontée des événements avec le propriétaire de la propriété après consentement.
 
 Les événements sont `booking_click` (paramètres `room_name`, `source`, `language`), `whatsapp_click`, `private_quote_click`, `contact_submit`, `contact_mailto_click` et `page_view`. Aucun nom, e-mail, message ou date de séjour n’est transmis. `contact_mailto_click` n’est pas une preuve d’envoi du formulaire.
 
@@ -31,7 +31,9 @@ Le consentement est stocké 180 jours, avec accepter/refuser/personnaliser et re
 
 ## Formulaire de contact
 
-Le dépôt d’origine utilise `mailto:`. Ce fonctionnement reste disponible avec un libellé honnête « Préparer mon e-mail ». Pour activer un envoi réel, fournir un endpoint de formulaire HTTPS acceptant du JSON `{name,email,message,language}` et les requêtes de ce domaine ; le saisir dans `contactEndpoint`. Prévoir côté serveur validation, protection anti-abus et destination `contact@maisondaouia.com`. Le succès et `contact_submit` ne sont déclenchés qu’après réponse HTTP réussie. L’envoi réel doit ensuite être testé avec l’équipe.
+`contactEndpoint` pointe vers `/api/contact/`. Voir [l’activation de l’envoi](DEPLOYMENT.md#envoi-des-demandes). Une fois configuré, le bouton « Envoyer ma demande » envoie directement à `contact@maisondaouia.com`. Le bouton « Répondre » dans le message reçu cible le visiteur. La vérification Turnstile démarre à la demande d’envoi. Un refus ou une panne conserve le texte ; une nouvelle tentative sans modification réutilise la même référence d’envoi.
+
+Tant que les services ne sont pas configurés, la page précise que l’envoi direct est indisponible et propose l’application e-mail sur clic explicite ou WhatsApp. Ne pas confondre ce mode de secours avec l’envoi direct. `contact_submit` n’est émis qu’après acceptation par le prestataire et sous consentement statistique.
 
 ## HotelRunner
 

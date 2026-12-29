@@ -11,7 +11,7 @@
   "adultAge": 12,
   "documents": { "menu": "/documents/menu.pdf", "spa": "/documents/spa.pdf" },
   "analytics": { "ga4Id": "G-K7PJ2LV4CE" },
-  "contactEndpoint": "",
+  "contactEndpoint": "/api/contact/",
   "reviews": [
     {
       "name": "Abdelaziz Boujane", "rating": 5, "publishedAt": 1794004721705, "originalLanguage": "fr",

@@ -29,3 +29,6 @@ playwright-report/
 /src/data/media.json
 .vercel/
 .wrangler/
+.env
+.env.*
+.dev.vars*

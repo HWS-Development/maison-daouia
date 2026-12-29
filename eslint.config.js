@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', '.prerender', 'test-results', 'playwright-report']),
+  globalIgnores(['dist', '.prerender', '.wrangler', '.vercel', 'test-results', 'playwright-report']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -26,5 +26,5 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
-  { files: ['scripts/**/*.mjs', 'tests/**/*.{js,mjs}', 'playwright.config.js'], languageOptions: { globals: globals.node } },
+  { files: ['scripts/**/*.mjs', 'tests/**/*.{js,mjs}', 'playwright.config.js', 'api/**/*.js'], languageOptions: { globals: globals.node } },
 ])

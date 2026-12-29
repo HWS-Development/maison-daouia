@@ -10,6 +10,7 @@ Les ajouts suivent les boutons, sections claires et cartes blanches existants : 
 - Comparaison : chambre, surface/capacité, lits, description exacte puis bouton de disponibilité. Photographies existantes et ordre conservés.
 - Décision : remise de 20 % en premier, petit-déjeuner, équipe WhatsApp et préparation des services. Tarifs et conditions visibles sur Chambres ; FAQ sur Chambres et Contact.
 - Groupe : titre jusqu’à 20 personnes, avantages confirmés et demande de devis WhatsApp préremplie.
+- Contact : garder la carte blanche d’origine ; afficher la vérification antispam au-dessus de l’action au moment de l’envoi uniquement. Sur écran court, centrer le contrôle et annoncer le résultat sans effacer la demande en cas d’erreur. En cas d’indisponibilité, l’indiquer avant la saisie et proposer explicitement les autres moyens de contact. Le composant `@marsidev/react-turnstile` 1.8.0 est sous licence MIT (voir `public/third-party-notices.txt`).
 - Téléphone : barre fixe avec Réserver et WhatsApp, marge de zone sûre et espace bas réservé. Bulle et badge desktop sont masqués sur petit écran pour éviter les collisions.
 - Ordinateur : badge de disponibilité et bulle WhatsApp accessibles en permanence. Menus à six liens sur grand écran ; menu déroulant et scrollable sur écrans intermédiaires/étroits.
 

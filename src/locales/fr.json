@@ -112,8 +112,7 @@
   },
   "contact": {
     "title": "Contactez-nous",
-    "subtitle": "Pour toute information ou demande concernant notre expérience de riad paisible, n'hésitez pas à nous contacter.",
-    "subject": "Demande via le formulaire du site",
+    "subtitle": "Une question sur votre séjour, un transfert ou une réservation de groupe ? Écrivez à notre équipe.",
     "form": {
       "name": "Votre nom",
       "email": "Votre adresse e-mail",
@@ -124,7 +123,17 @@
       "email": "Entrer votre adresse e-mail",
       "message": "…."
     },
-    "submit": "Envoyer ma demande"
+    "submit": "Envoyer ma demande",
+    "checking": "Vérification antispam…",
+    "sending": "Envoi en cours…",
+    "sent": "Merci, votre demande a été envoyée à Maison Daouia.",
+    "invalid": "Vérifiez votre nom, votre adresse e-mail et votre message.",
+    "blocked": "La vérification antispam a échoué. Veuillez réessayer.",
+    "limited": "Trop de tentatives. Patientez une minute avant de réessayer.",
+    "error": "L’envoi n’a pas pu être confirmé. Votre texte est conservé. Réessayez ou contactez-nous directement.",
+    "unavailable": "L’envoi direct est momentanément indisponible. Contactez-nous par e-mail ou sur WhatsApp.",
+    "draft": "Ouvrir mon application e-mail",
+    "retry": "Réessayer"
   },
   "terms": {
     "title": "Conditions Générales de Vente",
