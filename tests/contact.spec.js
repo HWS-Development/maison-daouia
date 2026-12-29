@@ -2,10 +2,6 @@ import { expect, test } from '@playwright/test'
 import { handleContact } from '../server/contact.js'
 
 const sample = { name: 'Test Daouia', email: 'test@example.org', message: 'Demande de test sans réservation.' }
-const config = {
-  CONTACT_FROM: 'site@example.org', RESEND_API_KEY: 'test-only',
-  TURNSTILE_SITE_KEY: 'test-widget', TURNSTILE_SECRET_KEY: 'test-only',
-}
 
 // Exercise the real handler with mock external services only. Never send test inquiries or analytics.
 async function setup(page, lang, { enabled = true, rejectToken = false, failFirst = false } = {}) {
@@ -29,11 +25,13 @@ async function setup(page, lang, { enabled = true, rejectToken = false, failFirs
       method: req.method(), headers: { ...req.headers(), origin: 'https://www.maisondaouia.com' },
       body: req.postData(),
     })
-    const response = await handleContact(request, enabled ? config : {}, null, async (url, options) => {
-      if (url.includes('siteverify')) return Response.json({ success: !rejectToken, hostname: 'www.maisondaouia.com', action: 'contact' })
-      mail.push({ body: JSON.parse(options.body), key: options.headers['Idempotency-Key'] })
+    const response = await handleContact(request, null, async (url, options) => {
+      if (options.method === 'GET') return Response.json({ siteKey: enabled ? 'test-widget' : null })
+      if (rejectToken) return Response.json({ ok: false }, { status: 403 })
+      const body = JSON.parse(options.body)
+      mail.push({ url, body, key: body.requestId })
       if (failFirst && mail.length === 1) return Response.json({}, { status: 503 })
-      return Response.json({ id: 'mock-id' })
+      return Response.json({ ok: true })
     })
     await route.fulfill({ status: response.status, json: await response.json() })
   })
@@ -61,7 +59,8 @@ for (const lang of ['fr', 'en']) {
     await expect(page.locator('#message')).toHaveValue('')
     expect(mail).toHaveLength(2)
     expect(mail[0].key).toBe(mail[1].key)
-    expect(mail[1].body).toMatchObject({ to: ['contact@maisondaouia.com'], reply_to: sample.email })
+    expect(mail[1].url).toBe('https://hws-daouia-contact.pages.dev/api/contact/')
+    expect(mail[1].body).toMatchObject({ ...sample, token: 'test-token', language: lang })
     expect(await events(page)).toEqual([{ language: lang }])
     expect(page.url()).toMatch(new RegExp(`/${lang}/contact/$`))
   })

@@ -6,96 +6,55 @@ import vercel from '../api/contact.js'
 
 const origin = 'https://www.maisondaouia.com'
 const endpoint = origin + '/api/contact/'
-const config = {
-  CONTACT_FROM: 'site@example.org', RESEND_API_KEY: 'private-mail',
-  TURNSTILE_SITE_KEY: 'public-key', TURNSTILE_SECRET_KEY: 'private-challenge',
-}
-const inquiry = {
-  name: 'Élodie', email: 'elodie+test@example.org', message: 'Deux nuits, s’il vous plaît.',
-  language: 'fr', token: 'once', website: '', requestId: crypto.randomUUID(),
-}
-const verified = { success: true, action: 'contact', hostname: 'www.maisondaouia.com' }
-function post(overrides = {}, headers = {}) {
-  return new Request(endpoint, { method: 'POST', body: JSON.stringify({ ...inquiry, ...overrides }),
-    headers: { origin, 'content-type': 'application/json', ...headers } })
-}
-
-test('both hosting platforms expose only the public key, fail closed without secrets', async () => {
-  const request = new Request(endpoint)
-  const cf = await onRequest({ request, env: config })
-  assert.deepEqual(await cf.json(), { siteKey: 'public-key' })
-  assert.equal(cf.headers.get('cache-control'), 'no-store')
-  assert.deepEqual(Object.keys(await (await vercel.fetch(request)).json()), ['siteKey'])
-  for (const key of Object.keys(config)) {
-    const env = { ...config, [key]: '' }
-    assert.equal((await handleContact(post(), env)).status, 503)
-    assert.deepEqual(await (await handleContact(request, env)).json(), { siteKey: null })
-  }
+const fields = { name: 'Test', email: 'test@example.org', message: 'Bonjour', website: '', token: 'once', language: 'fr', requestId: crypto.randomUUID() }
+const post = (changes = {}, headers = {}) => new Request(endpoint, {
+  method: 'POST', headers: { origin, 'content-type': 'application/json', ...headers }, body: JSON.stringify({ ...fields, ...changes }),
 })
 
-test('a valid request goes to the house only, with reply-to and a stable retry key', async () => {
-  const calls = []
-  const stub = async (url, options) => {
-    calls.push({ url, options })
-    return Response.json(calls.length === 1 ? verified : { id: 'accepted' })
-  }
-  const res = await handleContact(post({ to: 'other@example.org', subject: 'untrusted' }), config, null, stub)
-  assert.equal(res.status, 200)
-  assert.deepEqual(await res.json(), { ok: true })
-  assert.deepEqual(calls.map(call => call.url), ['https://challenges.cloudflare.com/turnstile/v0/siteverify', 'https://api.resend.com/emails'])
-  assert.deepEqual(Object.fromEntries(calls[0].options.body), { secret: config.TURNSTILE_SECRET_KEY, response: inquiry.token })
-  const { body, headers } = calls[1].options
-  assert.equal(headers['Idempotency-Key'], `maison-daouia/contact/${inquiry.requestId}`)
-  assert.equal(headers.Authorization, 'Bearer private-mail')
-  assert.deepEqual(JSON.parse(body), {
-    to: ['contact@maisondaouia.com'], from: 'Maison Daouia <site@example.org>', reply_to: inquiry.email,
-    subject: 'Maison Daouia — Demande de contact (FR)',
-    text: `Nom : Élodie\nE-mail : ${inquiry.email}\n\n${inquiry.message}`,
+test('local and preview builds cannot send mail', async () => {
+  const request = new Request('https://example.vercel.app/api/contact/')
+  assert.deepEqual(await (await vercel.fetch(request)).json(), { siteKey: null })
+  assert.equal((await onRequest({ request: new Request(request.url, { method: 'POST' }) })).status, 403)
+})
+
+test('only the public key and acknowledgement cross the relay boundary', async () => {
+  const config = await handleContact(new Request(endpoint), null, () => Response.json({ siteKey: 'public', private: 'no' }))
+  assert.deepEqual(await config.json(), { siteKey: 'public' })
+  assert.equal(config.headers.get('cache-control'), 'no-store')
+  const req = post({ to: 'other@example.org' }, { cookie: 'private', authorization: 'private' })
+  let call
+  const res = await handleContact(req, null, (url, options) => {
+    call = { url, options }
+    return Response.json({ ok: true, extra: 'private' })
   })
+  assert.equal(call.url, 'https://hws-daouia-contact.pages.dev/api/contact/')
+  assert.equal(call.options.redirect, 'manual')
+  assert.deepEqual(call.options.headers, { 'Content-Type': 'application/json', Origin: origin })
+  assert.deepEqual(JSON.parse(call.options.body), fields)
+  assert.deepEqual(await res.json(), { ok: true })
 })
 
-test('honeypot, malformed, oversized and cross-origin requests never reach providers', async () => {
-  let calls = 0
-  const invalid = [
-    post({ website: 'spam' }), post({ name: ' ' }), post({ name: 'A\r\nB' }), post({ email: 'x@y.co\r\nBcc: x@x.co' }),
-    post({ email: 'a@b.co,c@d.co' }), post({ message: ' ' }), post({ language: 'es' }), post({ token: '' }),
-    post({ message: 'a'.repeat(4001) }), post({ extra: 'x'.repeat(33000) }), post({ message: [] }),
-    post({}, { origin: 'https://unrelated.example' }), post({}, { 'content-type': 'text/plain' }),
-    new Request(endpoint, { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: '{' }),
-    new Request(endpoint, { method: 'PUT' }),
-  ]
-  for (const req of invalid) {
-    const res = await handleContact(req, config, null, () => { calls++ })
+test('cross-origin, oversized and spam requests are blocked before forwarding', async () => {
+  for (const req of [post({ website: 'spam' }), post({ token: '' }), post({ extra: 'x'.repeat(33000) }),
+    post({}, { origin: 'https://example.org' }), post({}, { 'content-type': 'text/plain' }), new Request(endpoint, { method: 'PUT' })]) {
+    const res = await handleContact(req, null, () => { throw Error('unexpected call') })
     assert.ok(res.status >= 400 && res.status < 500)
   }
-  assert.equal(calls, 0)
 })
 
-test('challenge must match this origin, action and a successful one-time response', async () => {
-  for (const bad of [{ success: false }, { action: 'login' }, { hostname: 'wrong.example' }]) {
-    const calls = []
-    const res = await handleContact(post(), config, null, url => {
-      calls.push(url)
-      return Response.json({ ...verified, ...bad })
-    })
-    assert.equal(res.status, 403)
-    assert.equal(calls.length, 1)
+test('failure and ambiguous responses never become a success', async () => {
+  for (const send of [() => new Response('<html>'), () => Response.json({}), () => { throw Error('timeout') }]) {
+    assert.equal((await handleContact(post(), null, send)).status, 502)
   }
-})
-
-test('provider errors, timeouts and ambiguous success never count as sent', async () => {
-  for (const provider of [() => Response.json({ error: 'sensitive' }, { status: 422 }), () => Response.json({}),
-    () => new Response('<html>unexpected</html>'), () => { throw Error('timeout') }]) {
-    const res = await handleContact(post(), config, null, url => url.includes('siteverify') ? Response.json(verified) : provider())
-    assert.equal(res.status, 502)
+  for (const status of [400, 403, 429, 503]) {
+    const res = await handleContact(post(), null, () => Response.json({ private: true }, { status }))
+    assert.equal(res.status, status)
     assert.deepEqual(await res.json(), { ok: false })
   }
 })
 
-test('bursts are throttled per address on the same instance', async () => {
-  for (let i = 0; i < 5; i++) assert.equal((await handleContact(post({ token: '' }), config, '192.0.2.1')).status, 400)
-  const blocked = await handleContact(post({ token: '' }), config, '192.0.2.1')
-  assert.equal(blocked.status, 429)
-  assert.equal(blocked.headers.get('retry-after'), '60')
-  assert.equal((await handleContact(post({ token: '' }), config, '192.0.2.2')).status, 400)
+test('per-visitor burst limit is independent of the shared service', async () => {
+  for (let i = 0; i < 5; i++) assert.equal((await handleContact(post({ token: '' }), '192.0.2.1')).status, 400)
+  assert.equal((await handleContact(post({ token: '' }), '192.0.2.1')).status, 429)
+  assert.equal((await handleContact(post({ token: '' }), '192.0.2.2')).status, 400)
 })

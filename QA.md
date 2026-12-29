@@ -2,10 +2,10 @@
 
 Base `a3d7c3c` récupérée avant modification, incluant le correctif de badge `824b629`, la configuration GA4 et les avis mis à jour. Le CSS reste celui de `824b629`.
 
-- 8 tests Node (réservation et fonction de contact), 33 scénarios Playwright, compilation Vite et compilation de la fonction Pages par Wrangler. Les tests d’envoi utilisent le vrai traitement serveur mais simulent Turnstile, Resend et le réseau GA4. Ils ne prouvent pas la réception d’un e-mail réel.
+- Après séparation : 7 tests Node sur le site, 6 sur le relais privé, 33 scénarios Playwright, compilation Vite et compilation Pages. Les tests automatisés utilisent des doubles de test pour les services externes ; ils ne prouvent pas la réception d’un e-mail réel.
 - FR/EN : refus du contrôle antispam, validation des entrées, limitation des tentatives, refus des erreurs et des réponses HTML, conservation du message, nouvelle tentative avec la même clé, destinataire et Reply-To, conversion après succès seulement. En l’absence des variables, vérification du mode de secours et de l’absence d’envoi.
 - Émulation tactile Chromium avec mouvement réduit : contact et contrôle de non-chevauchement de l’arrivée avec le badge à 320×740, 390×844, 430×932, 844×390, 768×1024, 1024×768, 1280×720 et 1440×900 dans les deux langues. Tests sur appareils physiques non réalisés.
-- Recette de livraison en boîte et réponse à l’expéditeur : en attente des paramètres de production et de la confirmation de Maison Daouia. Procédure dans `DEPLOYMENT.md`.
+- Relais HWS en production : un jeton Turnstile invalide a reçu HTTP 403. Le test réel et la confirmation en boîte sont distincts des tests automatisés. Procédure dans `DEPLOYMENT.md`.
 - Lighthouse 13.9.1, profil mobile, un passage local sur `/fr/contact/` en mode de secours sans prestataire actif : performance 99, accessibilité 100, bonnes pratiques 100, SEO 100 ; LCP 2,0 s, CLS 0,036, TBT 40 ms. Captures du refus antispam relues à 320 et 1280 px. Refaire la mesure une fois Turnstile activé.
 
 # Historique — 28 décembre 2026

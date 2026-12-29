@@ -10,7 +10,7 @@ http.createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost')
     if (url.pathname === '/api/contact/') {
       // Local previews must never use production credentials or send real inquiries.
-      const result = await handleContact(new Request(url, { method: request.method, headers: request.headers }), {})
+      const result = await handleContact(new Request(url, { method: request.method, headers: request.headers }))
       response.writeHead(result.status, Object.fromEntries(result.headers)).end(await result.text())
       return
     }
