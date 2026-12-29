@@ -6,6 +6,8 @@
 
 ## Envoi des demandes
 
+Mise en service le 29 décembre 2026 : commit applicatif `d96f97b` de `main` déployé automatiquement sur Vercel et Cloudflare Pages (`71636a24.maison-daouia.pages.dev`). Les contrôles GitHub des deux plateformes sont passés. Le relais privé, également déployé automatiquement depuis sa branche `main`, a été vérifié séparément. Résultat de l’essai de livraison dans `QA.md`.
+
 Les deux sites utilisent `/api/contact/` sur leur propre domaine. Aucune clé de messagerie ou de validation n’est nécessaire sur Vercel ou sur le projet Pages du site. Ne jamais les placer dans Git ou dans le navigateur. Les prévisualisations locales ne transmettent aucune demande.
 
 Le relais HWS `hws-daouia-contact.pages.dev` est géré séparément sur Cloudflare Pages (dépôt privé HWS, `main`, `npm test`, sortie `public`, Node 24, prévisualisations désactivées). Déploiement Git vérifié : `2724c42`. Seul ce service possède les secrets de validation et d’envoi. Le fournisseur de messagerie est Resend. Le déploiement du site ou son transfert ne transfère pas le service HWS. En cas de changement de domaine ou de prestataire, coordonner la migration du relais et du widget avec HWS avant bascule.

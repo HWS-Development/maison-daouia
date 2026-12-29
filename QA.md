@@ -1,5 +1,13 @@
 # Validation locale — 29 décembre 2026
 
+## Recette en production après activation du relais
+
+Le 29 décembre, sur la version `d96f97b`, un seul envoi réel depuis `https://www.maisondaouia.com/fr/contact/` après refus des cookies facultatifs. Un seul POST (200), confirmation affichée, statut **Delivered** dans Resend pour `contact@maisondaouia.com`. Le serveur destinataire a accepté le message. Classement en boîte de réception, lecture et réponse restent à confirmer par l’équipe. Ne pas répéter ce test sans accord.
+
+GET de configuration actif et jeton invalide rejeté avec HTTP 403 sur les deux hébergements. Les 14 pages ont été contrôlées sur chaque domaine. Formulaire FR et EN et consentement revérifiés en production aux huit dimensions ci-dessous, collecte GA4 interceptée pendant les contrôles des choix. Lighthouse mobile 13.9.1, un passage sur la page Contact FR publique : performance 95, accessibilité 100, bonnes pratiques 100, SEO 100, LCP 1,7 s, CLS 0, TBT 60 ms.
+
+## Essais locaux avant activation
+
 Base `a3d7c3c` récupérée avant modification, incluant le correctif de badge `824b629`, la configuration GA4 et les avis mis à jour. Le CSS reste celui de `824b629`.
 
 - Après séparation : 7 tests Node sur le site, 6 sur le relais privé, 33 scénarios Playwright, compilation Vite et compilation Pages. Les tests automatisés utilisent des doubles de test pour les services externes ; ils ne prouvent pas la réception d’un e-mail réel.
